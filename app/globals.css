@@ -1,0 +1,42 @@
+/* =========================================================================
+   globals.css
+   -------------------------------------------------------------------------
+   Only truly global concerns live here: Tailwind layers, the custom
+   scrollbar (can't be done with Tailwind utilities alone — needs the
+   ::-webkit-scrollbar pseudo-element), and the app-wide background/text
+   color so every page starts from the correct dark surface without each
+   page repeating `bg-bg text-text-primary`.
+   ========================================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+/* Custom scrollbar used inside the sidebar and any long scroll region.
+   Kept as a reusable class (`.sfa-scroll`) rather than styling the global
+   scrollbar, so normal page scroll still looks native. */
+.sfa-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sfa-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+.sfa-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Visible focus ring for keyboard navigation — required by the
+   accessibility section of the brief. We define it once globally instead
+   of per-component so focus styling can never be forgotten on a new
+   interactive element. */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
